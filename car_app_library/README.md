@@ -5,8 +5,9 @@ Please find the library documentation at https://developer.android.com/training/
 
 Prerequisites
 --------------
-- JDK 17 or newer. The build uses Android Gradle Plugin 8.4.2, which fails on older JDKs with
-  `Android Gradle plugin requires Java 17 to run`.
+- JDK 17. The modules compile with a Java 17 toolchain, so JDK 17 must be installed even if you
+  run Gradle on a newer JDK (the Gradle 8.6 wrapper runs on JDK 17 to 21). Android Gradle Plugin
+  8.4.2 fails on older JDKs with `Android Gradle plugin requires Java 17 to run`.
 - The Android SDK with [Android 14 SDK Platform (API level 34)](https://developer.android.com/studio/releases/platforms)
   and Build-Tools 34. If the SDK licenses are accepted (`sdkmanager --licenses`), Gradle installs
   the platform and build tools on the first build.
@@ -66,7 +67,13 @@ by setting the sdk.dir path in your project's local properties file at
 The debug APK is generated under the sample app's build directory, e.g.
 `showcase/automotive/build/outputs/apk/debug/automotive-debug.apk`. The release APK is unsigned.
 
-3. Install the debug APK with ADB:
+3. Install the debug APK you built with ADB:
+
+```bash
+adb install <sample_app>/<platform>/build/outputs/apk/debug/<platform>-debug.apk
+```
+
+E.g. for the Showcase automotive app:
 
 ```bash
 adb install showcase/automotive/build/outputs/apk/debug/automotive-debug.apk
