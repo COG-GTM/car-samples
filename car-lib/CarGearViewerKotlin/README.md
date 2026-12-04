@@ -18,7 +18,8 @@ Prerequisites
 --------------
 
 - JDK 11. The project uses Gradle 5.6.4, which fails to start on JDK 17 or newer.
-- The Android SDK with [Android 10 SDK Platform (API level 29)](https://developer.android.com/studio/releases/platforms#10).
+- The Android SDK with [Android 10 SDK Platform (API level 29) Revision 5](https://developer.android.com/studio/releases/platforms#10)
+  or newer (earlier revisions lack the `android.car` library the app uses).
   If the SDK licenses are accepted (`sdkmanager --licenses`), Gradle installs Build-Tools 29.0.3
   on the first build.
 - A device or emulator running Android Automotive OS P (API level 28) or newer.
@@ -31,10 +32,11 @@ from this directory (`car-lib/CarGearViewerKotlin`):
 1. Create a `local.properties` file in this directory with the line
 `sdk.dir=<your android sdk directory path>` (or set the `ANDROID_HOME` environment variable).
 
-2. Build with JDK 11:
+2. Build with JDK 11, replacing `/path/to/jdk-11` with your JDK 11 home (e.g.
+`/usr/lib/jvm/java-11-openjdk-amd64` on Ubuntu):
 
 ```bash
-JAVA_HOME=<path to JDK 11> ./gradlew build
+JAVA_HOME=/path/to/jdk-11 ./gradlew build
 ```
 
 3. Install the debug APK on the Android Automotive OS device or emulator:
