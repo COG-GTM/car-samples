@@ -5,7 +5,15 @@ Please find the library documentation at https://developer.android.com/training/
 
 Prerequisites
 --------------
-- [Android 6.0 SDK (API level 23)](https://developer.android.com/studio/releases/platforms#6.0) or newer.
+- JDK 17. The modules compile with a Java 17 toolchain, so JDK 17 must be installed even if you
+  run Gradle on a newer JDK (the Gradle 8.6 wrapper runs on JDK 17 to 21). Android Gradle Plugin
+  8.4.2 fails on older JDKs with `Android Gradle plugin requires Java 17 to run`.
+- The Android SDK with [Android 14 SDK Platform (API level 34)](https://developer.android.com/studio/releases/platforms)
+  and Build-Tools 34. If the SDK licenses are accepted (`sdkmanager --licenses`), Gradle installs
+  the platform and build tools on the first build.
+- Android SDK Platform-Tools (`sdkmanager "platform-tools"`) for `adb`, to install the APKs.
+- The apps run on Android 6.0 (API level 23) or newer for the `mobile` (projected) apps and
+  Android 10 (API level 29) or newer for the `automotive` (embedded) apps.
 
 Build and Run From Android Studio
 -----------------------
@@ -15,15 +23,15 @@ In order to build app APKs,
 
 2. Select a sample app directory (e.g. `showcase`) in the `Project Structure` UI on the top left. Each sample app has two build targets, `showcase/mobile` is for the `projected` platform and `showcase/automotive` is for the `embedded` platform.
 
-3. Go to `Build -> Make Module 'androidx.car.app.app-samples.<sample_app>.<platform>'`. The apks
+3. Select the module (e.g. `showcase/mobile`) and go to `Build -> Make Module`. The APKs
  will be generated in `<sample_app>/<platform>/build/outputs/apk`.
 
 In order to install and run the apps,
 
-1. Open the AndroidX project in Android Studio.
+1. Open this directory (`car_app_library`) in Android Studio.
 
-2. Go to `Run -> Edit Configurations`, select a sample app target (e.g. `car.app.app-samples
-.showcase-mobile`). If you are building for the `mobile` platform, also select `Launch: Nothing
+2. Go to `Run -> Edit Configurations`, select the run configuration for a sample app module (e.g.
+`showcase/mobile`). If you are building for the `mobile` platform, also select `Launch: Nothing
 ` in `General -> Launch Options`. Click `OK` to close the dialog.
 
 3. Select `Run -> Run <sample_app>`, to run the app, which will just install it in the selected
@@ -31,35 +39,45 @@ In order to install and run the apps,
 
 Run From the Command Line
 ---------------------
-1. Open the project in Android Studio to download the gradle wrapper files.
+The Gradle wrapper is committed, so Android Studio is not needed for command-line builds. Run the
+commands below from this directory (`car_app_library`).
 
-2. Run `./gradlew :<sample_app>:<platform>:assemble` to assemble the APKs. E.g.
+1. Point the build at your Android SDK. Create a `local.properties` file in this directory with
+the following line (or set the `ANDROID_HOME` environment variable instead):
+
+```
+sdk.dir=<your android sdk directory path>
+```
+
+Without it, the build fails with:
+
+```
+SDK location not found. Define a valid SDK location with an ANDROID_HOME environment variable or
+by setting the sdk.dir path in your project's local properties file at
+'<project_path>/local.properties'.
+```
+
+2. Run `./gradlew :<sample_app>:<platform>:assemble` to assemble the APKs, where `<sample_app>` is
+`showcase` or `navigation` and `<platform>` is `mobile` or `automotive`. E.g.
 
 ```bash
 ./gradlew :showcase:mobile:assemble
 ./gradlew :showcase:automotive:assemble
 ```
 
-The APK should be generated under the sample app’s build directory, e.g. `<sample_app>/<platform>/build/outputs/apk/debug`.
+The debug APK is generated under the sample app's build directory, e.g.
+`showcase/automotive/build/outputs/apk/debug/automotive-debug.apk`. The release APK is unsigned.
 
-If you see this error during the build:
-
-    ```shell
-    > SDK location not found. Define location with an ANDROID_SDK_ROOT environment variable or by
-     setting the sdk.dir path in your projects local properties file at <project_path
-     >/local.properties
-    ```
-
-Create `local.properties` file under the project directory, and copy the following line:
-
-    ```
-    sdk.dir = <your android sdk directory path>
-    ```
-
-3. Install the APK with ADB:
+3. Install the debug APK you built with ADB:
 
 ```bash
-adb install <path_to_sample_app_apk>
+adb install <sample_app>/<platform>/build/outputs/apk/debug/<platform>-debug.apk
+```
+
+E.g. for the Showcase automotive app:
+
+```bash
+adb install showcase/automotive/build/outputs/apk/debug/automotive-debug.apk
 ```
 
 Run the Mobile Apps in the Desktop Head Unit (DHU)
@@ -76,8 +94,7 @@ In short, do the following:
 
 Run the Automotive Apps in the Automotive OS Emulator
 -------------------------------------------
-In order to use the Automotive OS emulator, download the Android Studio 4.2 or higher (currently
-only available in the Beta and Canary tracks), and do the following:
+To use the Automotive OS emulator, do the following:
 
 1. Follow instructions to [run an Automotive OS emulator][5].
 2. Follow instructions to [update the Template Host app][6].

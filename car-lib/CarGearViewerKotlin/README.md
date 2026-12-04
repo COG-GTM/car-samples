@@ -17,13 +17,40 @@ https://cs.android.com/android/platform/superproject/+/master:packages/services/
 Prerequisites
 --------------
 
-- [Android 10 SDK (API level 29) Revision 5](https://developer.android.com/studio/releases/platforms#10) or newer.
-- A device running Android Automotive OS P or newer.
+- JDK 11. The project uses Gradle 5.6.4, which fails to start on JDK 17 or newer.
+- The Android SDK with [Android 10 SDK Platform (API level 29) Revision 5](https://developer.android.com/studio/releases/platforms#10)
+  or newer (earlier revisions lack the `android.car` library the app uses).
+  If the SDK licenses are accepted (`sdkmanager --licenses`), Gradle installs Build-Tools 29.0.3
+  on the first build.
+- Android SDK Platform-Tools (`sdkmanager "platform-tools"`) for `adb`, to install the APK.
+- A device or emulator running Android Automotive OS P (API level 28) or newer.
 
 Getting Started
 ---------------
-This sample uses the Gradle build system. To build this project, use the
-"gradlew build" command or use "Import Project" in Android Studio.
+This sample uses the Gradle build system. To build it from the command line, run the following
+from this directory (`car-lib/CarGearViewerKotlin`):
+
+1. Create a `local.properties` file in this directory with the line
+`sdk.dir=<your android sdk directory path>` (or set the `ANDROID_HOME` environment variable).
+
+2. Build with JDK 11, replacing `/path/to/jdk-11` with your JDK 11 home (e.g.
+`/usr/lib/jvm/java-11-openjdk-amd64` on Ubuntu):
+
+```bash
+JAVA_HOME=/path/to/jdk-11 ./gradlew build
+```
+
+3. Install the debug APK on the Android Automotive OS device or emulator:
+
+```bash
+adb install automotive/build/outputs/apk/debug/automotive-debug.apk
+```
+
+4. Open the app on the device. On an emulator, you can change the gear with
+`adb shell cmd car_service inject-vhal-event 289408001 <gear>`, where `<gear>` is `1` (neutral),
+`2` (reverse), `4` (park) or `8` (drive).
+
+You can also use "Import Project" in Android Studio.
 
 Support
 -------
