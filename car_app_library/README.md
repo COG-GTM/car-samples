@@ -11,6 +11,7 @@ Prerequisites
 - The Android SDK with [Android 14 SDK Platform (API level 34)](https://developer.android.com/studio/releases/platforms)
   and Build-Tools 34. If the SDK licenses are accepted (`sdkmanager --licenses`), Gradle installs
   the platform and build tools on the first build.
+- Android SDK Platform-Tools (`sdkmanager "platform-tools"`) for `adb`, to install the APKs.
 - The apps run on Android 6.0 (API level 23) or newer for the `mobile` (projected) apps and
   Android 10 (API level 29) or newer for the `automotive` (embedded) apps.
 

@@ -22,6 +22,7 @@ Prerequisites
   or newer (earlier revisions lack the `android.car` library the app uses).
   If the SDK licenses are accepted (`sdkmanager --licenses`), Gradle installs Build-Tools 29.0.3
   on the first build.
+- Android SDK Platform-Tools (`sdkmanager "platform-tools"`) for `adb`, to install the APK.
 - A device or emulator running Android Automotive OS P (API level 28) or newer.
 
 Getting Started
