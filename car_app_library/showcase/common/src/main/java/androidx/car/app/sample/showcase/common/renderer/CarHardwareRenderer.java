@@ -156,7 +156,7 @@ public final class CarHardwareRenderer implements Renderer {
         mCarHardwareExecutor = ContextCompat.getMainExecutor(mCarContext);
     }
 
-    // TODO(b/216177515): Remove this annotation once EvStatus is ready.
+    // EvStatus is still experimental (b/216177515).
     @OptIn(markerClass = ExperimentalCarApi.class)
     @Override
     public void enable(@NonNull Runnable onChangeListener) {
@@ -250,7 +250,7 @@ public final class CarHardwareRenderer implements Renderer {
         }
     }
 
-    // TODO(b/216177515): Remove this annotation once EvStatus is ready.
+    // EvStatus is still experimental (b/216177515).
     @OptIn(markerClass = ExperimentalCarApi.class)
     @Override
     public void disable() {
@@ -337,7 +337,7 @@ public final class CarHardwareRenderer implements Renderer {
         mCarHardwareLocation = null;
     }
 
-    // TODO(b/216177515): Remove this annotation once EvStatus is ready.
+    // EvStatus is still experimental (b/216177515).
     @OptIn(markerClass = ExperimentalCarApi.class)
     @Override
     public void renderFrame(@NonNull Canvas canvas, @Nullable Rect visibleArea,

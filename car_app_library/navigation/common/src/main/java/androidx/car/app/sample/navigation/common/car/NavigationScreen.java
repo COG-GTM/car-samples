@@ -366,8 +366,7 @@ public final class NavigationScreen extends Screen {
         suggestionList.add(getSuggestion(R.string.suggestion_card_work_title,
                 R.string.suggestion_card_work_subtitle, workIcon));
 
-        // TODO(b/282958325): SuggestionManager is currently only on AAP. Remove conditional once
-        // SuggestionManager is available on AAOS.
+        // SuggestionManager is currently only on AAP (b/282958325), so skip it on AAOS.
         if (!getCarContext().getPackageManager().hasSystemFeature(
                 PackageManager.FEATURE_AUTOMOTIVE)) {
             getCarContext().getCarService(SuggestionManager.class)
