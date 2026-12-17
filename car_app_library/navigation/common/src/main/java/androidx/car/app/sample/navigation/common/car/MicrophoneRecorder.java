@@ -35,6 +35,7 @@ import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.media.AudioTrack;
 import android.os.Build.VERSION_CODES;
+import android.util.Log;
 
 import androidx.annotation.RequiresPermission;
 import androidx.car.app.CarContext;
@@ -53,6 +54,7 @@ import java.util.List;
 
 /** Manages recording the microphone and accessing the stored data from the microphone. */
 public class MicrophoneRecorder {
+    private static final String TAG = "MicrophoneRecorder";
     private static final String FILE_NAME = "recording.wav";
 
     private final CarContext mCarContext;
@@ -97,7 +99,7 @@ public class MicrophoneRecorder {
         try {
             inputStream = mCarContext.openFileInput(FILE_NAME);
         } catch (FileNotFoundException e) {
-            e.printStackTrace();
+            Log.e(TAG, "Recording file not found", e);
             return;
         }
 
